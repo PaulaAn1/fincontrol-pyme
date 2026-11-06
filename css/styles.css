@@ -1,0 +1,230 @@
+:root {
+  --primary: #342065;
+  --primary-hover: #56359a;
+  --primary-dark: #241447;
+  --primary-light: #e9e0f5;
+}
+body {
+  margin: 0;
+  font: 15px Arial;
+  background: #f3f6fb;
+  color: #1b2b42;
+}
+header {
+  background: #342065;
+  color: white;
+  padding: 22px;
+}
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+button {
+  border: 0;
+  border-radius: 7px;
+  padding: 10px 13px;
+  background: #e2eaf6;
+  color: #17345b;
+  font-weight: bold;
+  cursor: pointer;
+}
+.active,
+.primary {
+  background: var(--primary);
+  color: white;
+}
+.danger {
+  background: #f8e4e6;
+  color: #9b2432;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.card {
+  background: white;
+  border: 1px solid #dfe6ef;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.metric {
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+.muted {
+  color: #66768a;
+  font-size: 13px;
+}
+label {
+  display: block;
+  margin: 10px 0 5px;
+  font-weight: bold;
+  font-size: 13px;
+}
+input,
+select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+td,
+th {
+  text-align: left;
+  border-bottom: 1px solid #e3e8ef;
+  padding: 9px;
+}
+th {
+  background: #f8fafc;
+}
+.scroll {
+  overflow: auto;
+}
+.hidden {
+  display: none;
+}
+.notice {
+  background: #fff4d4;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+.positive {
+  color: #148456;
+}
+.negative {
+  color: #bd3443;
+}
+.formgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 10px;
+}
+.full {
+  grid-column: 1/-1;
+}
+.empty {
+  padding: 18px;
+  text-align: center;
+  color: #65748a;
+}
+@media (max-width: 750px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .two {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 450px) {
+  .formgrid {
+    grid-template-columns: 1fr;
+  }
+  .full {
+    grid-column: auto;
+  }
+  main {
+    padding: 10px;
+  }
+}
+
+/* Mejoras de usabilidad */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #78a8ff;
+  outline-offset: 2px;
+}
+button:hover {
+  filter: brightness(0.95);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.status {
+  font-weight: bold;
+}
+.status.pending {
+  color: #a66a12;
+}
+.status.paid {
+  color: #16834e;
+}
+#message {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  max-width: 340px;
+  background: #14263d;
+  color: white;
+  border-radius: 9px;
+  padding: 13px 18px;
+  box-shadow: 0 6px 20px #0003;
+  z-index: 5;
+}
+#message.error {
+  background: #9b2432;
+}
+@media (max-width: 650px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .metric {
+    font-size: 19px;
+  }
+}
+/* Botones activos */
+button.active,
+button.primary {
+  background: var(--primary);
+  color: white;
+}
+
+/* Al pasar el cursor */
+button.active:hover,
+button.primary:hover {
+  background: var(--primary-hover);
+  filter: none;
+}
+
+/* Mientras mantienes presionado el botón */
+button:active {
+  background: var(--primary-dark);
+  color: white;
+}
+
+/* Accesibilidad al navegar con teclado */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--primary-hover);
+  outline-offset: 2px;
+}

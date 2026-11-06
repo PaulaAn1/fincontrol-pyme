@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FinControl Pyme MVP</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>FinControl Pyme</h1>
+      <div>
+        Control financiero sencillo para pequeños negocios · MVP académico
+      </div>
+    </header>
+    <main>
+      <div class="notice">
+        <b>Prototipo local:</b> los datos se guardan en este navegador. Prototipo MVP
+        . No reemplaza un sistema contable ni
+        asesoría profesional.
+      </div>
+      <nav class="tabs" aria-label="Secciones de FinControl Pyme">
+        <button class="active" data-tab="dash">Resumen</button
+        ><button data-tab="moves">Ingresos y gastos</button
+        ><button data-tab="recv">Por cobrar</button
+        ><button data-tab="pay">Por pagar</button
+        ><button data-tab="data">Reportes y datos</button>
+      </nav>
+      <section id="dash" class="view">
+        <div class="grid">
+          <div class="card">
+            <div class="muted">Ingresos totales</div>
+            <div id="mi" class="metric positive">$0</div>
+          </div>
+          <div class="card">
+            <div class="muted">Gastos totales</div>
+            <div id="me" class="metric negative">$0</div>
+          </div>
+          <div class="card">
+            <div class="muted">Resultado estimado</div>
+            <div id="mn" class="metric">$0</div>
+          </div>
+          <div class="card">
+            <div class="muted">Por cobrar / pagar</div>
+            <div id="mo" class="metric">$0 / $0</div>
+          </div>
+        </div>
+        <div class="two">
+          <div class="card">
+            <h3>Resumen mensual</h3>
+            <label>Mes</label><input type="month" id="month" />
+            <p id="monthly" class="muted"></p>
+          </div>
+          <div class="card">
+            <h3>Movimientos recientes</h3>
+            <div id="recent" class="scroll"></div>
+          </div>
+        </div>
+      </section>
+      <section id="moves" class="view hidden">
+        <div class="two">
+          <div class="card">
+            <h3 id="mTitle">Registrar movimiento</h3>
+            <form id="mf">
+              <input id="mid" type="hidden" />
+              <div class="formgrid">
+                <div>
+                  <label>Tipo</label
+                  ><select id="type">
+                    <option value="Ingreso">Ingreso</option>
+                    <option value="Gasto">Gasto</option>
+                  </select>
+                </div>
+                <div>
+                  <label>Fecha</label><input id="date" type="date" required />
+                </div>
+                <div class="full">
+                  <label>Concepto</label
+                  ><input id="concept" required maxlength="100" />
+                </div>
+                <div>
+                  <label>Categoría</label
+                  ><select id="cat">
+                    <option>Ventas</option>
+                    <option>Servicios</option>
+                    <option>Insumos</option>
+                    <option>Arriendo</option>
+                    <option>Transporte</option>
+                    <option>Nómina</option>
+                    <option>Impuestos</option>
+                    <option>Otros</option>
+                  </select>
+                </div>
+                <div>
+                  <label>Valor COP</label
+                  ><input id="amount" type="number" min="1" step="1" required />
+                </div>
+              </div>
+              <p>
+                <button class="primary">Guardar</button>
+                <button type="button" id="cancelM" class="hidden">
+                  Cancelar
+                </button>
+              </p>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Movimientos</h3>
+            <label>Filtrar tipo</label
+            ><select id="filter">
+              <option>Todos</option>
+              <option>Ingreso</option>
+              <option>Gasto</option></select
+            ><label>Buscar concepto</label
+            ><input id="search" placeholder="Buscar..." />
+            <div id="mlist" class="scroll"></div>
+          </div>
+        </div>
+      </section>
+      <section id="recv" class="view hidden">
+        <div class="two">
+          <div class="card">
+            <h3 id="rTitle">Nueva cuenta por cobrar</h3>
+            <form id="rf">
+              <input id="rid" type="hidden" /><label>Cliente</label
+              ><input id="rname" required /><label>Concepto</label
+              ><input id="rconcept" required /><label>Vencimiento</label
+              ><input id="rdue" type="date" required /><label>Valor COP</label
+              ><input id="ramount" type="number" min="1" required /><label
+                >Estado</label
+              ><select id="rstatus">
+                <option>Pendiente</option>
+                <option>Pagada</option>
+              </select>
+              <p>
+                <button class="primary">Guardar cuenta</button>
+                <button type="button" id="cancelR" class="hidden">
+                  Cancelar
+                </button>
+              </p>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Cuentas por cobrar</h3>
+            <div id="rlist" class="scroll"></div>
+          </div>
+        </div>
+      </section>
+      <section id="pay" class="view hidden">
+        <div class="two">
+          <div class="card">
+            <h3 id="pTitle">Nueva cuenta por pagar</h3>
+            <form id="pf">
+              <input id="pid" type="hidden" /><label>Proveedor</label
+              ><input id="pname" required /><label>Concepto</label
+              ><input id="pconcept" required /><label>Vencimiento</label
+              ><input id="pdue" type="date" required /><label>Valor COP</label
+              ><input id="pamount" type="number" min="1" required /><label
+                >Estado</label
+              ><select id="pstatus">
+                <option>Pendiente</option>
+                <option>Pagada</option>
+              </select>
+              <p>
+                <button class="primary">Guardar cuenta</button>
+                <button type="button" id="cancelP" class="hidden">
+                  Cancelar
+                </button>
+              </p>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Cuentas por pagar</h3>
+            <div id="plist" class="scroll"></div>
+          </div>
+        </div>
+      </section>
+      <section id="data" class="view hidden">
+        <div class="card">
+          <h3>Exportar y administrar datos</h3>
+          <p class="muted">
+            Exporta los movimientos a CSV compatible con Excel.
+          </p>
+          <button class="primary" id="export">Exportar CSV</button>
+          <button id="demo">Cargar datos de ejemplo</button>
+          <button class="danger" id="clear">Eliminar todos los datos</button>
+        </div>
+        <div class="card">
+          <h3>Limitaciones actuales</h3>
+          <ul>
+            <li>Sin backend, autenticación o sincronización en la nube.</li>
+            <li>
+              Almacenamiento local del navegador; no apto para usar información sensible.
+            </li>
+            <li>No genera factura electrónica ni declaraciones tributarias.</li>
+            <li>
+              Indicadores administrativos estimados, no estados financieros
+              certificados.
+            </li>
+          </ul>
+        </div>
+      </section>
+      <div id="message" role="status" aria-live="polite" class="hidden"></div>
+    </main>
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/reports.js"></script>
+    <script defer src="js/app.js"></script>
+  </body>
+</html>
