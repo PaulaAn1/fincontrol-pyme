@@ -54,7 +54,7 @@ Esta configuración escucha en la interfaz local. Compartir el servicio por inte
 
 Consulta [la guía del código y la demostración](docs/GUIA_CODIGO.md).
 
-## Entrega en GitHub
+## Si tienes la version MVP que es la version anterior de FinControl Pyme
 
 Abre tu clon existente de `PaulaAn1/fincontrol-pyme` y copia a su raíz el contenido de la carpeta `FinControl_Pyme` del ZIP. Conserva la carpeta `.git` del clon. Incluye el archivo oculto `.gitignore`, que excluye la base y los respaldos con nombres predeterminados. Si tu clon local tiene carpetas de versiones anteriores, usa un clon limpio o aparta esas carpetas antes de preparar el commit. Revisa `git status --short` y conserva tus copias de SQLite fuera del commit.
 
