@@ -3,22 +3,42 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>FinControl Pyme MVP</title>
+    <title>FinControl Pyme</title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
     <header>
-      <h1>FinControl Pyme</h1>
-      <div>
-        Control financiero sencillo para pequeños negocios · MVP académico
+      <div class="header-content">
+        <div>
+          <h1>FinControl Pyme</h1>
+          <p id="companyName" class="company-name hidden"></p>
+        </div>
+        <button type="button" id="logout" class="hidden">Cerrar sesión</button>
       </div>
     </header>
-    <main>
-      <div class="notice">
-        <b>Prototipo local:</b> los datos se guardan en este navegador. Prototipo MVP
-        . No reemplaza un sistema contable ni
-        asesoría profesional.
-      </div>
+    <noscript>Activa JavaScript para usar FinControl Pyme.</noscript>
+    <main id="authArea" class="auth-area">
+      <p id="authStatus" role="status">Comprobando sesión…</p>
+      <section id="authCard" class="card hidden">
+        <h2 id="authTitle">Iniciar sesión</h2>
+        <form id="authForm" method="post">
+          <div id="companyField" class="hidden">
+            <label for="authCompany">Nombre de la empresa</label>
+            <input id="authCompany" maxlength="100" autocomplete="organization" />
+          </div>
+          <label for="authEmail">Correo electrónico</label>
+          <input id="authEmail" type="email" required maxlength="254" autocomplete="username" />
+          <label for="authPassword">Contraseña</label>
+          <input id="authPassword" type="password" required maxlength="128" autocomplete="current-password" />
+          <p id="passwordHelp" class="muted hidden" aria-live="polite">Usa entre 10 y 128 caracteres.</p>
+          <div class="actions auth-actions">
+            <button id="authSubmit" class="primary" type="submit">Entrar</button>
+            <button id="authToggle" type="button">Registrar empresa</button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <main id="workspace" class="hidden">
       <nav class="tabs" aria-label="Secciones de FinControl Pyme">
         <button class="active" data-tab="dash">Resumen</button
         ><button data-tab="moves">Ingresos y gastos</button
@@ -41,20 +61,38 @@
             <div id="mn" class="metric">$0</div>
           </div>
           <div class="card">
-            <div class="muted">Por cobrar / pagar</div>
-            <div id="mo" class="metric">$0 / $0</div>
+            <div class="muted">Pendiente por cobrar</div>
+            <div id="pendingReceivable" class="metric positive">$0</div>
+          </div>
+          <div class="card">
+            <div class="muted">Pendiente por pagar</div>
+            <div id="pendingPayable" class="metric negative">$0</div>
           </div>
         </div>
         <div class="two">
           <div class="card">
             <h3>Resumen mensual</h3>
-            <label>Mes</label><input type="month" id="month" />
+            <label for="month">Mes (AAAA-MM)</label><input type="month" id="month" placeholder="AAAA-MM" />
+            <div class="monthly-bars">
+              <span>Ingresos</span><progress id="incomeBar" max="1" value="0" aria-label="Ingresos del mes"></progress>
+              <span>Gastos</span><progress id="expenseBar" max="1" value="0" aria-label="Gastos del mes"></progress>
+            </div>
             <p id="monthly" class="muted"></p>
           </div>
           <div class="card">
             <h3>Movimientos recientes</h3>
             <div id="recent" class="scroll"></div>
           </div>
+        </div>
+        <div class="two">
+          <section class="card" aria-labelledby="incomeCategoriesTitle">
+            <h3 id="incomeCategoriesTitle">Ingresos por categoría del mes</h3>
+            <div id="incomeCategories" class="category-chart"></div>
+          </section>
+          <section class="card" aria-labelledby="expenseCategoriesTitle">
+            <h3 id="expenseCategoriesTitle">Gastos por categoría del mes</h3>
+            <div id="expenseCategories" class="category-chart"></div>
+          </section>
         </div>
       </section>
       <section id="moves" class="view hidden">
@@ -65,22 +103,19 @@
               <input id="mid" type="hidden" />
               <div class="formgrid">
                 <div>
-                  <label>Tipo</label
-                  ><select id="type">
+                  <label for="type">Tipo</label><select id="type">
                     <option value="Ingreso">Ingreso</option>
                     <option value="Gasto">Gasto</option>
                   </select>
                 </div>
                 <div>
-                  <label>Fecha</label><input id="date" type="date" required />
+                  <label for="date">Fecha</label><input id="date" type="date" required />
                 </div>
                 <div class="full">
-                  <label>Concepto</label
-                  ><input id="concept" required maxlength="100" />
+                  <label for="concept">Concepto</label><input id="concept" required maxlength="100" />
                 </div>
                 <div>
-                  <label>Categoría</label
-                  ><select id="cat">
+                  <label for="cat">Categoría</label><select id="cat">
                     <option>Ventas</option>
                     <option>Servicios</option>
                     <option>Insumos</option>
@@ -92,12 +127,11 @@
                   </select>
                 </div>
                 <div>
-                  <label>Valor COP</label
-                  ><input id="amount" type="number" min="1" step="1" required />
+                  <label for="amount">Valor COP</label><input id="amount" type="number" min="1" step="1" required />
                 </div>
               </div>
               <p>
-                <button class="primary">Guardar</button>
+                <button type="submit" class="primary">Guardar</button>
                 <button type="button" id="cancelM" class="hidden">
                   Cancelar
                 </button>
@@ -106,13 +140,11 @@
           </div>
           <div class="card">
             <h3>Movimientos</h3>
-            <label>Filtrar tipo</label
-            ><select id="filter">
+            <label for="filter">Filtrar tipo</label><select id="filter">
               <option>Todos</option>
               <option>Ingreso</option>
               <option>Gasto</option></select
-            ><label>Buscar concepto</label
-            ><input id="search" placeholder="Buscar..." />
+            ><label for="search">Buscar por concepto o categoría</label><input id="search" placeholder="Buscar..." />
             <div id="mlist" class="scroll"></div>
           </div>
         </div>
@@ -121,19 +153,25 @@
         <div class="two">
           <div class="card">
             <h3 id="rTitle">Nueva cuenta por cobrar</h3>
+            <p class="muted">Al registrar el pago, el valor se suma automáticamente a tus ingresos.</p>
             <form id="rf">
-              <input id="rid" type="hidden" /><label>Cliente</label
-              ><input id="rname" required /><label>Concepto</label
-              ><input id="rconcept" required /><label>Vencimiento</label
-              ><input id="rdue" type="date" required /><label>Valor COP</label
-              ><input id="ramount" type="number" min="1" required /><label
-                >Estado</label
-              ><select id="rstatus">
-                <option>Pendiente</option>
-                <option>Pagada</option>
-              </select>
+              <input id="rid" type="hidden" />
+              <label for="rname">Cliente</label>
+              <input id="rname" required maxlength="100" />
+              <label for="rconcept">Concepto</label>
+              <input id="rconcept" required maxlength="100" />
+              <label for="rdue">Vencimiento</label>
+              <input id="rdue" type="date" required />
+              <label for="ramount">Valor COP</label>
+              <input id="ramount" type="number" min="1" step="1" required />
+              <label class="check-label"><input id="rpaid" type="checkbox" /> Pagada</label>
+              <div id="rpayment" class="hidden">
+                <label for="rpaidOn">Fecha de pago</label>
+                <input id="rpaidOn" type="date" />
+                <p class="muted">Al guardar el pago, la cuenta quedará disponible solo para consulta.</p>
+              </div>
               <p>
-                <button class="primary">Guardar cuenta</button>
+                <button type="submit" class="primary">Guardar cuenta</button>
                 <button type="button" id="cancelR" class="hidden">
                   Cancelar
                 </button>
@@ -150,19 +188,25 @@
         <div class="two">
           <div class="card">
             <h3 id="pTitle">Nueva cuenta por pagar</h3>
+            <p class="muted">Al registrar el pago, el valor se suma automáticamente a tus gastos.</p>
             <form id="pf">
-              <input id="pid" type="hidden" /><label>Proveedor</label
-              ><input id="pname" required /><label>Concepto</label
-              ><input id="pconcept" required /><label>Vencimiento</label
-              ><input id="pdue" type="date" required /><label>Valor COP</label
-              ><input id="pamount" type="number" min="1" required /><label
-                >Estado</label
-              ><select id="pstatus">
-                <option>Pendiente</option>
-                <option>Pagada</option>
-              </select>
+              <input id="pid" type="hidden" />
+              <label for="pname">Proveedor</label>
+              <input id="pname" required maxlength="100" />
+              <label for="pconcept">Concepto</label>
+              <input id="pconcept" required maxlength="100" />
+              <label for="pdue">Vencimiento</label>
+              <input id="pdue" type="date" required />
+              <label for="pamount">Valor COP</label>
+              <input id="pamount" type="number" min="1" step="1" required />
+              <label class="check-label"><input id="ppaid" type="checkbox" /> Pagada</label>
+              <div id="ppayment" class="hidden">
+                <label for="ppaidOn">Fecha de pago</label>
+                <input id="ppaidOn" type="date" />
+                <p class="muted">Al guardar el pago, la cuenta quedará disponible solo para consulta.</p>
+              </div>
               <p>
-                <button class="primary">Guardar cuenta</button>
+                <button type="submit" class="primary">Guardar cuenta</button>
                 <button type="button" id="cancelP" class="hidden">
                   Cancelar
                 </button>
@@ -176,32 +220,49 @@
         </div>
       </section>
       <section id="data" class="view hidden">
-        <div class="card">
-          <h3>Exportar y administrar datos</h3>
-          <p class="muted">
-            Exporta los movimientos a CSV compatible con Excel.
-          </p>
-          <button class="primary" id="export">Exportar CSV</button>
-          <button id="demo">Cargar datos de ejemplo</button>
-          <button class="danger" id="clear">Eliminar todos los datos</button>
+        <div class="two">
+          <div class="card">
+            <h3>Exportar a CSV</h3>
+            <p class="muted">Descarga todos los registros de la sección elegida para consultarlos en Excel.</p>
+            <div class="actions">
+              <button type="button" class="primary" id="export" data-export="m">Ingresos y gastos</button>
+              <button type="button" data-export="r">Cuentas por cobrar</button>
+              <button type="button" data-export="p">Cuentas por pagar</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Respaldo de datos</h3>
+            <p class="muted">Guarda los tres registros en un solo archivo JSON. Para restaurarlo, el respaldo debe conservar intactas las cuentas pagadas actuales.</p>
+            <button type="button" id="backup">Descargar respaldo</button>
+            <label for="restore">Restaurar desde un respaldo</label>
+            <input id="restore" type="file" accept=".json,application/json" data-write />
+          </div>
         </div>
         <div class="card">
-          <h3>Limitaciones actuales</h3>
-          <ul>
-            <li>Sin backend, autenticación o sincronización en la nube.</li>
-            <li>
-              Almacenamiento local del navegador; no apto para usar información sensible.
-            </li>
-            <li>No genera factura electrónica ni declaraciones tributarias.</li>
-            <li>
-              Indicadores administrativos estimados, no estados financieros
-              certificados.
-            </li>
-          </ul>
+          <h3>Demostración y limpieza</h3>
+          <div class="actions">
+            <button type="button" id="demo" data-write>Agregar datos ficticios</button>
+            <button type="button" class="danger" id="clear" data-write>Eliminar movimientos manuales y cuentas pendientes</button>
+          </div>
         </div>
       </section>
-      <div id="message" role="status" aria-live="polite" class="hidden"></div>
     </main>
+    <dialog id="accountDetail" class="account-detail" aria-labelledby="detailTitle">
+      <h2 id="detailTitle">Detalle de la cuenta</h2>
+      <dl>
+        <dt id="detailPartyLabel">Cliente</dt><dd id="detailParty"></dd>
+        <dt>Concepto</dt><dd id="detailConcept"></dd>
+        <dt>Valor</dt><dd id="detailAmount"></dd>
+        <dt>Vencimiento</dt><dd id="detailDue"></dd>
+        <dt>Estado</dt><dd id="detailStatus"></dd>
+        <dt>Fecha de pago</dt><dd id="detailPaidOn"></dd>
+        <dt>Movimiento en Resumen</dt><dd id="detailMovement"></dd>
+      </dl>
+      <form method="dialog">
+        <button class="primary" autofocus>Cerrar</button>
+      </form>
+    </dialog>
+    <div id="message" role="status" aria-live="polite" class="hidden"></div>
     <script defer src="js/storage.js"></script>
     <script defer src="js/reports.js"></script>
     <script defer src="js/app.js"></script>

@@ -1,0 +1,11 @@
+/data/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+fincontrol_respaldo*.json
+fincontrol_*.csv
+__pycache__/
+.DS_Store
